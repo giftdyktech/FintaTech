@@ -1,0 +1,53 @@
+/* Portfolio grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+/* Each project card */
+.card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  padding: 15px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin: 10px 0 5px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Filter buttons */
+.filters a, .sort a {
+  margin: 0 5px;
+  padding: 6px 12px;
+  background: #f2f2f2;
+  text-decoration: none;
+  color: #333;
+  border-radius: 5px;
+}
+
+.filters a:hover, .sort a:hover {
+  background: #007bff;
+  color: white;
+}

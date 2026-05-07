@@ -1,0 +1,294 @@
+ // Variables
+$primary: #2962FF;
+$secondary: #263238;
+$light: #f8f9fa;
+$dark: #212529;
+$body-color: #495057;
+$font-family-base: 'Inter', sans-serif;
+
+// Import Bootstrap
+@import "~bootstrap/scss/bootstrap";
+
+// Base Styles
+body {
+    font-family: $font-family-base;
+    color: $body-color;
+    overflow-x: hidden;
+    padding-top: 80px;
+}
+
+// Preloader
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    .loader {
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid $primary;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+// Header/Navbar
+.header {
+    background-color: white;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    
+    .navbar-brand img {
+        transition: all 0.3s ease;
+    }
+    
+    .nav-link {
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        position: relative;
+        
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 1rem;
+            width: calc(100% - 2rem);
+            height: 2px;
+            background: $primary;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        &:hover::after,
+        &.active::after {
+            transform: scaleX(1);
+        }
+    }
+    
+    .dropdown-menu {
+        border: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .dropdown-item {
+        padding: 0.5rem 1.5rem;
+        transition: all 0.2s ease;
+        
+        &:hover {
+            background: rgba($primary, 0.1);
+            color: $primary;
+            padding-left: 1.75rem;
+        }
+    }
+}
+
+// Offcanvas Menu
+.offcanvas {
+    background: $secondary;
+    color: white;
+    
+    .nav-link {
+        color: rgba(white, 0.8);
+        padding: 0.75rem 0;
+        
+        &:hover,
+        &.active {
+            color: white;
+        }
+    }
+    
+    .dropdown-menu {
+        background: lighten($secondary, 5%);
+    }
+    
+    .dropdown-item {
+        color: rgba(white, 0.8);
+        
+        &:hover {
+            color: white;
+            background: transparent;
+        }
+    }
+}
+
+// Hero Section
+.hero {
+    padding: 5rem 0;
+    
+    &-title {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: $dark;
+    }
+    
+    &-subtitle {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        color: lighten($body-color, 10%);
+    }
+    
+    &-image {
+        position: relative;
+        
+        &::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: $primary;
+            top: 20px;
+            left: 20px;
+            border-radius: 1rem;
+            z-index: -1;
+        }
+    }
+}
+
+// Services Preview
+.services-preview {
+    padding: 5rem 0;
+    background: $light;
+    
+    .section-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: $dark;
+    }
+    
+    .section-subtitle {
+        color: lighten($body-color, 15%);
+        font-size: 1.1rem;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .service-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        height: 100%;
+        transition: all 0.3s ease;
+        
+        &:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+    }
+    
+    .service-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba($primary, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        color: $primary;
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: $dark;
+    }
+    
+    p {
+        margin-bottom: 1.5rem;
+        color: lighten($body-color, 10%);
+    }
+    
+    .service-link {
+        color: $primary;
+        text-decoration: none;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        
+        i {
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        &:hover i {
+            transform: translateX(5px);
+        }
+    }
+}
+
+// Responsive Adjustments
+@media (max-width: 991.98px) {
+    body {
+        padding-top: 70px;
+    }
+    
+    .hero {
+        padding: 3rem 0;
+        
+        &-title {
+            font-size: 2.5rem;
+        }
+        
+        &-subtitle {
+            font-size: 1.1rem;
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero {
+        text-align: center;
+        
+        &-buttons {
+            display: flex;
+            flex-direction: column;
+            
+            .btn {
+                margin: 0.5rem 0;
+                width: 100%;
+                max-width: 250px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+        
+        &-image {
+            margin-top: 2rem;
+            
+            &::before {
+                display: none;
+            }
+        }
+    }
+    
+    .services-preview {
+        padding: 3rem 0;
+        
+        .service-card {
+            margin-bottom: 1.5rem;
+        }
+    }
+}
+
+ 

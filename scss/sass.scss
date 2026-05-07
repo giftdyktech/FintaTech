@@ -1,0 +1,320 @@
+$primary-color: blue;
+$secondary-color: orange;
+$generalcolor: rgb(8, 0, 0);
+$text-size:30px;
+
+
+
+@mixin links{
+    text-decoration: none; 
+    font-size: 18px;
+    position: relative;
+    display: inline-flex;
+    padding: 1rem;
+    left: 0rem;
+     
+
+}
+
+#mainLink {
+
+li{
+
+
+    @include links;
+}
+}
+
+
+.navbar-brand {
+   color: $primary-color;
+}
+// body{
+// background-color: $primary-color;
+// }
+
+
+.header__container{
+    display: grid;
+    overflow: hidden;
+}
+.header__image{
+    grid-area: 1/1/2/2;
+    background-size: cover;
+}
+.header__image img{
+    max-width: 900px;
+    margin-left: auto;
+}
+
+.header__content{
+    grid-area: 1/1/2/2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.header__content > div{
+    max-width: 500px;
+    padding: 4rem 1rem;
+    background-color: rgba(255, 255,255, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+.header__content h1{
+    margin-bottom: 1rem;
+    font-size: 4rem;
+    font-weight: 600;
+    
+    color: $primary-color;
+}
+
+.header__content p{
+    font-size: 1.2rem;
+    color: $generalcolor;
+}
+
+img {
+    display: flex;
+    width: 100%;
+}
+
+
+
+
+
+
+
+
+
+// footer section
+
+/ 
+footer {
+  position: relative;
+  background-color: #0F172A;
+  color: white;
+  text-align: center;
+  padding-top: 100px; /* space for wave */
+}
+
+.wave-footer {
+  position: absolute;
+  top: -80px;
+  left: 0;
+  width: 200%;
+  height: 100px;
+  overflow: hidden;
+  line-height: 0;
+  transform: rotate(180deg); /* flip wave */
+}
+
+.wave-footer svg {
+  position: relative;
+  display: block;
+  width: 200%;
+  height: 100%;
+  animation: waveMove 8s linear infinite;
+}
+
+@keyframes waveMove {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ........................................................... contact us page start.................................................................
+
+ .contact-section {
+      padding: 80px 20px;
+      background-color: #f9fafb;
+      text-align: center;
+    }
+  
+    .contact-section .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+  
+    .contact-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+  
+    .contact-section p {
+      font-size: 1.1rem;
+      margin-bottom: 50px;
+      color: #666;
+    }
+  
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+  
+    .contact-info, .contact-form {
+      flex: 1 1 400px;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      text-align: left;
+    }
+  
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+  
+    .contact-info p {
+      margin-bottom: 15px;
+      color: #444;
+    }
+  
+    .map-container {
+      margin-top: 20px;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+  
+    .contact-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+  
+    .contact-form input, 
+    .contact-form textarea {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+  
+    .contact-form textarea {
+      resize: vertical;
+    }
+  
+    .contact-form button  {
+       
+      color: white;
+      padding: 15px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+  
+    .contact-form button:hover {
+      background-color: #1f2937;
+    }
+
+
+/* 
+map fade in */
+
+
+
+    .map-container iframe, .contact-form {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+    animation-delay: 0.3s;
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+
+  .wave {
+      position: relative;
+      width: 100%;
+      height: auto;
+    }
+ 
+
+
+ // ...........................................................  services section.................................................................
+.services-wrapper {
+  background: #f6faff;
+  position: relative;
+  z-index: 1;
+}
+.text-primary {
+  color: #0370dd !important;
+}
+.service-box {
+  background: white;
+  border-radius: 20px;
+  transition: transform 0.3s ease;
+}
+.service-box:hover {
+  transform: translateY(-10px);
+}
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 0;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.1;
+  animation: float 6s ease-in-out infinite;
+}
+.blob1 {
+  width: 140px;
+  height: 140px;
+  top: 10%;
+  left: -40px;
+  background: #067bf0;
+}
+.blob2 {
+  width: 100px;
+  height: 100px;
+  bottom: 20%;
+  right: -30px;
+  background: #ff6600;
+  animation-delay: 3s;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+ 
+
+
